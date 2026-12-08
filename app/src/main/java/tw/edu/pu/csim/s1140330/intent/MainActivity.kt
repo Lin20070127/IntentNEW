@@ -176,6 +176,7 @@ fun CameraPermission(modifier: Modifier = Modifier) {
                     }
                 }
 
+
                 }
 
         }
