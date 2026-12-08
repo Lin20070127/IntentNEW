@@ -3,6 +3,7 @@ package tw.edu.pu.csim.s1140330.intent
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -61,6 +62,33 @@ fun MainScreen(modifier: Modifier = Modifier) {
             context.startActivity(intent)
         }) {
             Text("開啟 靜宜大學 首頁")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(onClick = {
+
+            val intent = Intent().apply {
+
+                action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+
+                data = Uri.fromParts(
+
+                    "package",
+
+                    context.packageName,
+
+                    null
+
+                )
+
+            }
+
+            context.startActivity(intent)
+
+        }) {
+
+            Text("開啟本 App 設定頁")
+
         }
     }
 }
